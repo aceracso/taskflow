@@ -9,10 +9,10 @@ import jakarta.persistence.Id;
 /**
  * Represents a task entity for persistence using JPA.
  * <p>
- * This class is implemented as a Java record, which means it is immutable and 
+ * This class is implemented as a Java class, which means it is immutable and 
  * automatically provides implementations for equals, hashCode, and toString.
  * <p>
- * Note: Using records as JPA entities may have limitations, such as lack of 
+ * Note: Using classes as JPA entities may have limitations, such as lack of 
  * support for mutable fields and default constructors required by some JPA providers.
  */
 @Entity

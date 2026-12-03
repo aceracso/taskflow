@@ -4,8 +4,10 @@ import java.util.List;
 
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@Transactional(readOnly = true) 
 public class TaskService {
 
     private final TaskRepository repository;
@@ -29,17 +31,20 @@ public class TaskService {
         return repository.findById(id).orElseThrow(() -> new TaskNotFoundException(id));
     }
 
+    @Transactional 
     public Task create(String title) {
         return repository.save(new Task(title));
     }
 
+    @Transactional
     public Task update(long id, String title, boolean done) {
         Task updated = get(id);
         updated.rename(title);
         updated.setDone(done);
-        return repository.save(updated);
+        return updated;
     }
 
+    @Transactional 
     public void delete(long id) {
         repository.delete(get(id));
     }
