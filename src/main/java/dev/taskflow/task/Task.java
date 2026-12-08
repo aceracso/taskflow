@@ -2,9 +2,11 @@ package dev.taskflow.task;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 
 /**
  * Represents a task entity for persistence using JPA.
@@ -24,6 +26,8 @@ public class Task {
 	@Column(length = 200, nullable = false)
 	private String title;
 	private boolean done;
+	@ManyToOne(fetch = FetchType.LAZY) 
+	private Project project;
 
 	protected Task() { // for JPA only
 	}
@@ -31,6 +35,10 @@ public class Task {
     public Task(String title) {
         this.title = title;
     }
+
+	public void assignTo(Project project) {
+		this.project = project;
+	}
 
 	public long id() {
 		return id;
